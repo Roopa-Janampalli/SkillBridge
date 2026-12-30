@@ -1,0 +1,2159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SkillBridge — Learn. Prove. Progress.</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-subtle: #f8fafc;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --text-soft: #64748b;
+      --primary: #4f46e5;
+      --primary-hover: #4338ca;
+      --primary-light: #eef2ff;
+      --success: #059669;
+      --success-light: #ecfdf5;
+      --warning: #d97706;
+      --warning-light: #fffbeb;
+      --danger: #dc2626;
+      --danger-light: #fef2f2;
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 4px 14px rgba(15, 23, 42, 0.07);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Header & Navigation */
+    .app-header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .header-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-logo {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #4f46e5, #2563eb);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 1.05rem;
+      letter-spacing: -0.02em;
+      box-shadow: 0 4px 10px rgba(79, 70, 229, 0.25);
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 1.12rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+
+    .brand-sub {
+      margin: 0;
+      font-size: 0.78rem;
+      color: var(--text-soft);
+      font-weight: 500;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .nav-bar {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px;
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      border-top: 1px solid var(--surface-subtle);
+    }
+
+    .nav-tab {
+      appearance: none;
+      border: none;
+      background: transparent;
+      padding: 12px 16px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+      border-bottom: 3px solid transparent;
+      white-space: nowrap;
+      font-family: inherit;
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .nav-tab:hover {
+      color: var(--primary);
+    }
+
+    .nav-tab.active {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+    }
+
+    /* Main Container */
+    .main-container {
+      max-width: 1120px;
+      margin: 24px auto 56px;
+      padding: 0 20px;
+    }
+
+    .view-section {
+      display: none;
+    }
+
+    .view-section.active {
+      display: block;
+      animation: fadeIn 0.2s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Cards & Layout */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 20px;
+    }
+
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: 1.2rem;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+    }
+
+    .card-subtitle {
+      margin: 4px 0 0;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    @media (max-width: 860px) {
+      .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-3 { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 640px) {
+      .grid-2 { grid-template-columns: 1fr; }
+      .header-inner { padding: 12px 14px; }
+      .main-container { padding: 0 14px; }
+      .card { padding: 18px; }
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 16px;
+      border-radius: var(--radius-sm);
+      font-size: 0.86rem;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      border: 1px solid transparent;
+      text-decoration: none;
+      transition: all 0.15s ease;
+    }
+
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+    }
+
+    .btn-outline {
+      background: var(--surface);
+      color: var(--text);
+      border-color: var(--border-strong);
+    }
+
+    .btn-outline:hover:not(:disabled) {
+      background: var(--surface-subtle);
+      border-color: var(--text-soft);
+    }
+
+    .btn-success {
+      background: var(--success);
+      color: #fff;
+    }
+
+    .btn-success:hover:not(:disabled) {
+      background: #047857;
+    }
+
+    .btn-sm {
+      padding: 6px 12px;
+      font-size: 0.8rem;
+    }
+
+    /* Forms */
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+
+    .form-input, .form-select {
+      width: 100%;
+      padding: 9px 12px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      font-size: 0.9rem;
+      font-family: inherit;
+      color: var(--text);
+      background: var(--surface);
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .form-input:focus, .form-select:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15);
+    }
+
+    .help-text {
+      font-size: 0.78rem;
+      color: var(--text-soft);
+      margin-top: 4px;
+    }
+
+    .inline-warning {
+      font-size: 0.78rem;
+      color: var(--warning);
+      background: var(--warning-light);
+      border: 1px solid #fde68a;
+      padding: 6px 10px;
+      border-radius: 6px;
+      margin-top: 6px;
+      display: none;
+    }
+
+    /* Pills & Badges */
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .pill-primary { background: var(--primary-light); color: var(--primary); }
+    .pill-success { background: var(--success-light); color: var(--success); }
+    .pill-warning { background: var(--warning-light); color: var(--warning); }
+    .pill-danger { background: var(--danger-light); color: var(--danger); }
+    .pill-neutral { background: #f1f5f9; color: var(--text-muted); }
+
+    /* Skill Input Cards */
+    .skill-input-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      flex-wrap: wrap;
+    }
+
+    .skill-input-meta {
+      flex: 1 1 200px;
+    }
+
+    .skill-name {
+      font-weight: 700;
+      font-size: 0.92rem;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .skill-input-control {
+      width: 170px;
+    }
+
+    @media (max-width: 520px) {
+      .skill-input-control { width: 100%; }
+    }
+
+    /* Stats & Progress Bar */
+    .stat-box {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+    }
+
+    .stat-label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-soft);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .stat-value {
+      font-size: 1.75rem;
+      font-weight: 800;
+      margin-top: 4px;
+      letter-spacing: -0.02em;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 14px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 10px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #4f46e5, #059669);
+      border-radius: 999px;
+      transition: width 0.4s ease;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+
+    th {
+      text-align: left;
+      padding: 10px 12px;
+      background: var(--surface-subtle);
+      color: var(--text-soft);
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      border-bottom: 1px solid var(--border);
+    }
+
+    td {
+      padding: 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* Quiz Styling */
+    .quiz-switcher {
+      display: flex;
+      flex-wrap: wrap;
+      background: #e2e8f0;
+      padding: 4px;
+      border-radius: 10px;
+      gap: 4px;
+      margin-bottom: 16px;
+    }
+
+    .quiz-switch-btn {
+      padding: 7px 14px;
+      border-radius: 8px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .quiz-switch-btn.active {
+      background: #fff;
+      color: var(--primary);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .empty-quiz-state {
+      text-align: center;
+      padding: 36px 20px;
+      background: var(--surface-subtle);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-md);
+    }
+
+    .quiz-question {
+      padding: 16px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background: var(--surface-subtle);
+      margin-bottom: 14px;
+    }
+
+    .quiz-question pre {
+      background: #0f172a;
+      color: #f8fafc;
+      padding: 12px;
+      border-radius: 8px;
+      overflow-x: auto;
+      font-size: 0.84rem;
+      margin: 10px 0;
+    }
+
+    .quiz-option {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 9px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface);
+      margin-top: 8px;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .quiz-option:hover {
+      border-color: var(--primary);
+      background: var(--primary-light);
+    }
+
+    .quiz-feedback {
+      margin-top: 10px;
+      padding: 9px 12px;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      font-weight: 500;
+    }
+
+    .quiz-feedback.correct {
+      background: var(--success-light);
+      color: #065f46;
+      border: 1px solid #a7f3d0;
+    }
+
+    .quiz-feedback.incorrect {
+      background: var(--danger-light);
+      color: #991b1b;
+      border: 1px solid #fecaca;
+    }
+
+    .quiz-result-banner {
+      background: var(--success-light);
+      border: 1px solid #6ee7b7;
+      border-radius: var(--radius-md);
+      padding: 16px;
+      margin-bottom: 18px;
+    }
+
+    /* Roadmap Cards */
+    .roadmap-card {
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--primary);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      background: var(--surface);
+      margin-bottom: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+    }
+
+    .roadmap-card.missing {
+      border-left-color: var(--danger);
+    }
+
+    .roadmap-card.weak {
+      border-left-color: var(--warning);
+    }
+
+    .roadmap-info {
+      flex: 1 1 320px;
+    }
+
+    .roadmap-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-width: 190px;
+    }
+
+    /* Utility */
+    .flex-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .mb-2 { margin-bottom: 8px; }
+    .mb-3 { margin-bottom: 12px; }
+    .mb-4 { margin-bottom: 16px; }
+    .mt-2 { margin-top: 8px; }
+    .text-sm { font-size: 0.86rem; }
+    .text-muted { color: var(--text-muted); }
+
+    /* Toast Notification */
+    #toast-container {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 100;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-width: 340px;
+    }
+
+    .toast {
+      background: #0f172a;
+      color: #fff;
+      padding: 11px 16px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-md);
+    }
+
+    .toast.success { background: #065f46; }
+    .toast.warning { background: #92400e; }
+  </style>
+</head>
+<body>
+
+  <!-- Header & Navigation -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-logo">SB</div>
+        <div>
+          <h1 class="brand-title">SkillBridge &mdash; Learn. Prove. Progress.</h1>
+          <p class="brand-sub">HackNova 2026 &bull; 100% Offline-Ready Adaptive Career Prototype</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <span class="pill pill-primary" id="header-readiness-pill">Readiness: 0%</span>
+        <button type="button" class="btn btn-outline btn-sm" onclick="loadDemoProfile()">
+          Load Demo Profile
+        </button>
+      </div>
+    </div>
+    <nav class="nav-bar" role="tablist" aria-label="SkillBridge sections">
+      <button type="button" class="nav-tab active" data-tab="profile" onclick="switchTab('profile')">
+        1. Student Profile
+      </button>
+      <button type="button" class="nav-tab" data-tab="gap" onclick="switchTab('gap')">
+        2. Gap Report
+      </button>
+      <button type="button" class="nav-tab" data-tab="quiz" onclick="switchTab('quiz')">
+        3. Skill Verification
+      </button>
+      <button type="button" class="nav-tab" data-tab="roadmap" onclick="switchTab('roadmap')">
+        4. Adaptive Roadmap
+      </button>
+    </nav>
+  </header>
+
+  <main class="main-container">
+
+    <!-- TAB 1: STUDENT PROFILE -->
+    <section id="view-profile" class="view-section active">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Student Profile &amp; Target Career</h2>
+            <p class="card-subtitle">
+              Choose your target career from 14 trending tracks across 4 domains. Transferable skills carry over automatically when switching careers.
+            </p>
+          </div>
+          <button type="button" class="btn btn-primary" onclick="switchTab('gap')">
+            View Gap Report &rarr;
+          </button>
+        </div>
+
+        <div class="grid-3">
+          <div class="form-group">
+            <label class="form-label" for="student-name">Student Name</label>
+            <input id="student-name" type="text" class="form-input" placeholder="e.g., Alex" oninput="updateStudentName(this.value)" />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="career-select">Target Career (18 Tracks)</label>
+            <select id="career-select" class="form-select" onchange="changeCareer(this.value)">
+              <optgroup label="Web &amp; Software Development">
+                <option value="Full Stack Developer">Full Stack Developer</option>
+                <option value="HTML & CSS Specialist">HTML &amp; CSS Specialist</option>
+                <option value="Frontend Developer">Frontend Developer</option>
+                <option value="Backend Developer">Backend Developer</option>
+              </optgroup>
+              <optgroup label="AI &amp; Data">
+                <option value="Data Analyst">Data Analyst</option>
+                <option value="Data Scientist">Data Scientist</option>
+                <option value="AI/ML Engineer">AI/ML Engineer</option>
+                <option value="Machine Learning with Python">Machine Learning with Python</option>
+                <option value="AI Prompting & Graphs">AI Prompting &amp; Graphs</option>
+                <option value="Business Analyst">Business Analyst</option>
+              </optgroup>
+              <optgroup label="Business &amp; Marketing">
+                <option value="Digital Marketing">Digital Marketing</option>
+                <option value="Project Management">Project Management</option>
+              </optgroup>
+              <optgroup label="Engineering &amp; Web3">
+                <option value="IoT & Robotics">IoT &amp; Robotics</option>
+                <option value="Blockchain Technology">Blockchain Technology</option>
+                <option value="Cloud Computing">Cloud Computing</option>
+              </optgroup>
+              <optgroup label="Science &amp; Research">
+                <option value="Research Scholar">Research Scholar</option>
+                <option value="Genetic Engineering">Genetic Engineering</option>
+                <option value="Nanotechnology">Nanotechnology</option>
+              </optgroup>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="daily-hours">Daily Learning Hours (0.5 &ndash; 12)</label>
+            <input id="daily-hours" type="number" step="0.5" min="0.5" max="12" class="form-input" value="1.5" oninput="updateDailyHours(this.value)" onblur="enforceDailyHoursDisplay()" />
+            <div id="hours-warning" class="inline-warning"></div>
+            <div class="help-text">Used to personalize your adaptive roadmap duration.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Required Skills for <span id="profile-career-label" style="color: var(--primary);">Data Analyst</span></h2>
+            <p class="card-subtitle">
+              Rate your current proficiency. Skills set to Beginner, Intermediate, or Advanced unlock their verification quiz in Tab 3.
+            </p>
+          </div>
+          <span class="pill pill-neutral" id="profile-known-count">0 Known Skills</span>
+        </div>
+
+        <div id="career-skills-inputs" class="grid-2"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Other Common Transferable Skills</h2>
+            <p class="card-subtitle">
+              Mark additional skills you already know so they automatically carry over when you switch to other career tracks.
+            </p>
+          </div>
+        </div>
+        <div id="transferable-skills-inputs" class="grid-2"></div>
+      </div>
+    </section>
+
+    <!-- TAB 2: GAP REPORT -->
+    <section id="view-gap" class="view-section">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Skill-Gap Analysis: <span id="gap-career-title" style="color: var(--primary);">Data Analyst</span></h2>
+            <p class="card-subtitle" id="gap-student-subtitle">Analysis for Student</p>
+          </div>
+          <div class="flex-row">
+            <button type="button" class="btn btn-outline btn-sm" onclick="switchTab('quiz')">
+              Verify Known Skills
+            </button>
+            <button type="button" class="btn btn-primary btn-sm" onclick="switchTab('roadmap')">
+              Open Adaptive Roadmap &rarr;
+            </button>
+          </div>
+        </div>
+
+        <div class="grid-4 mb-4">
+          <div class="stat-box">
+            <div class="stat-label">Readiness Score</div>
+            <div class="stat-value" id="stat-readiness" style="color: var(--primary);">0%</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Missing Skills</div>
+            <div class="stat-value" id="stat-missing" style="color: var(--danger);">0</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Weak Skills</div>
+            <div class="stat-value" id="stat-weak" style="color: var(--warning);">0</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Met / Verified</div>
+            <div class="stat-value" id="stat-met" style="color: var(--success);">0</div>
+          </div>
+        </div>
+
+        <div class="mb-2">
+          <div class="flex-row" style="justify-content: space-between;">
+            <strong class="text-sm">Overall Career Readiness (Clamped 0%&ndash;100%)</strong>
+            <strong class="text-sm" id="progress-label">0%</strong>
+          </div>
+          <div class="progress-track">
+            <div id="readiness-progress-bar" class="progress-fill" style="width: 0%;"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Detailed Skill Breakdown</h2>
+            <p class="card-subtitle">Comparing your current (or quiz-verified) proficiency against industry requirements.</p>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Skill</th>
+                <th>Your Level</th>
+                <th>Required Level</th>
+                <th>Status</th>
+                <th>Why It Matters</th>
+              </tr>
+            </thead>
+            <tbody id="gap-table-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: SKILL VERIFICATION QUIZ -->
+    <section id="view-quiz" class="view-section">
+      <div class="card" style="max-width: 780px; margin: 0 auto;">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Skill Verification Quiz (Certificate &ne; Competency)</h2>
+            <p class="card-subtitle">
+              Quizzes appear <strong>only</strong> for skills you marked as Beginner, Intermediate, or Advanced in your profile.
+            </p>
+          </div>
+          <span class="pill pill-primary" id="quiz-progress-counter" style="display:none;">Answered 0 / 3</span>
+        </div>
+
+        <!-- Empty state when no skills are selected as known -->
+        <div id="quiz-empty-state" class="empty-quiz-state" style="display: none;">
+          <div style="font-size: 2rem; margin-bottom: 8px;">&#128269;</div>
+          <h3 style="margin: 0 0 6px; font-size: 1.08rem;">No Known Skills Selected Yet</h3>
+          <p class="text-sm text-muted" style="max-width: 480px; margin: 0 auto 16px;">
+            You haven't selected any skills you know yet. Go to your Student Profile and set at least one skill to <strong>Beginner</strong>, <strong>Intermediate</strong>, or <strong>Advanced</strong> to unlock its verification quiz.
+          </p>
+          <button type="button" class="btn btn-primary" onclick="switchTab('profile')">
+            &larr; Go to Student Profile
+          </button>
+        </div>
+
+        <!-- Active quiz wrapper -->
+        <div id="quiz-active-container">
+          <div class="form-group" style="margin-bottom: 12px;">
+            <label class="form-label" for="quiz-skill-select">Select a Known Skill to Verify</label>
+            <select id="quiz-skill-select" class="form-select" onchange="selectQuiz(this.value)"></select>
+          </div>
+
+          <div id="quiz-switcher" class="quiz-switcher" role="tablist" aria-label="Known skills"></div>
+
+          <div id="quiz-current-info" class="help-text mb-3" style="font-size: 0.84rem;"></div>
+
+          <div id="quiz-result-banner" class="quiz-result-banner" style="display: none;"></div>
+
+          <div id="quiz-questions-list"></div>
+
+          <div class="flex-row" style="justify-content: space-between; margin-top: 16px;">
+            <button type="button" class="btn btn-outline" onclick="clearQuizAnswers()">Clear Answers</button>
+            <button type="button" id="quiz-submit-btn" class="btn btn-primary" onclick="submitQuiz()" disabled>
+              Submit Quiz (0 / 3)
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: ADAPTIVE ROADMAP -->
+    <section id="view-roadmap" class="view-section">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Personalized Adaptive Roadmap</h2>
+            <p class="card-subtitle" id="roadmap-summary-text">
+              Tailored to your missing and weak skills based on your daily study schedule.
+            </p>
+          </div>
+          <span class="pill pill-primary" id="roadmap-timeline-pill">0 hours &bull; 0 days</span>
+        </div>
+
+        <div id="roadmap-list"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <div id="toast-container" aria-live="polite"></div>
+
+  <script>
+    // =========================================================================
+    // CONSTANTS & ALL 14 CAREER TRACKS (GROUPED BY DOMAIN)
+    // =========================================================================
+    const LEVEL_LABELS = {
+      0: 'Not assessed',
+      1: 'Beginner',
+      2: 'Intermediate',
+      3: 'Advanced'
+    };
+
+    const TRANSFERABLE_SKILLS = [
+      'Python', 'SQL', 'Excel', 'Statistics', 'Prompt Engineering',
+      'JavaScript', 'HTML/CSS', 'React', 'Machine Learning', 'Power BI',
+      'Responsive Design', 'REST APIs', 'Databases', 'Node.js/Backend'
+    ];
+
+    const CAREERS = {
+      // Web & Software Development
+      'Full Stack Developer': {
+        domain: 'Web & Software Development',
+        skills: [
+          { name: 'HTML/CSS', required: 3, hours: 14, rationale: 'Foundation for accessible, responsive, cross-device web interfaces.', resourceName: 'MDN Web Docs', url: 'https://developer.mozilla.org/en-US/docs/Learn' },
+          { name: 'JavaScript', required: 3, hours: 22, rationale: 'Core programming language for interactive frontend and Node backends.', resourceName: 'JavaScript.info', url: 'https://javascript.info/' },
+          { name: 'React', required: 2, hours: 18, rationale: 'Popular component framework for modern single-page applications.', resourceName: 'React Official Docs', url: 'https://react.dev/learn' },
+          { name: 'Backend/APIs', required: 2, hours: 16, rationale: 'Connects frontend clients securely to server-side business logic.', resourceName: 'freeCodeCamp APIs', url: 'https://www.freecodecamp.org/' },
+          { name: 'Databases', required: 2, hours: 14, rationale: 'Persists and queries structured and unstructured application data reliably.', resourceName: 'SQLZoo Interactive SQL', url: 'https://sqlzoo.net/' }
+        ]
+      },
+      'HTML & CSS Specialist': {
+        domain: 'Web & Software Development',
+        skills: [
+          { name: 'HTML/CSS', required: 3, hours: 14, rationale: 'Core markup and styling foundation for every modern website.', resourceName: 'MDN Web Docs', url: 'https://developer.mozilla.org/en-US/docs/Learn' },
+          { name: 'Responsive Design', required: 3, hours: 12, rationale: 'Ensures layouts adapt cleanly across mobile, tablet, and desktop screens.', resourceName: 'web.dev Learn Responsive', url: 'https://web.dev/learn/design/' },
+          { name: 'CSS Flexbox & Grid', required: 3, hours: 12, rationale: 'Powers precise one- and two-dimensional page layouts without hacks.', resourceName: 'CSS-Tricks Guides', url: 'https://css-tricks.com/' },
+          { name: 'Web Accessibility', required: 2, hours: 10, rationale: 'Makes websites usable for everyone, including screen-reader and keyboard users.', resourceName: 'W3C WAI Tutorials', url: 'https://www.w3.org/WAI/tutorials/' },
+          { name: 'UI/UX Basics', required: 2, hours: 10, rationale: 'Improves typography, spacing, hierarchy, and visual polish for users.', resourceName: 'Nielsen Norman Group', url: 'https://www.nngroup.com/' }
+        ]
+      },
+      'Frontend Developer': {
+        domain: 'Web & Software Development',
+        skills: [
+          { name: 'HTML/CSS', required: 3, hours: 14, rationale: 'Builds semantic structure and clean visual styling for web apps.', resourceName: 'MDN Web Docs', url: 'https://developer.mozilla.org/en-US/docs/Learn' },
+          { name: 'JavaScript', required: 3, hours: 22, rationale: 'Drives interactivity, state management, and asynchronous API calls.', resourceName: 'JavaScript.info', url: 'https://javascript.info/' },
+          { name: 'React', required: 3, hours: 20, rationale: 'Industry-standard UI library for reusable, component-driven frontends.', resourceName: 'React Official Docs', url: 'https://react.dev/learn' },
+          { name: 'Responsive Design', required: 2, hours: 12, rationale: 'Delivers seamless experiences across phones, tablets, and desktops.', resourceName: 'web.dev Learn Responsive', url: 'https://web.dev/learn/design/' },
+          { name: 'Git & Version Control', required: 2, hours: 8, rationale: 'Enables collaborative branching, code reviews, and safe rollbacks.', resourceName: 'Git Official Docs', url: 'https://git-scm.com/doc' }
+        ]
+      },
+      'Backend Developer': {
+        domain: 'Web & Software Development',
+        skills: [
+          { name: 'Python', required: 3, hours: 18, rationale: 'Widely used for scalable backend APIs, automation, and microservices.', resourceName: 'Python Official Tutorial', url: 'https://docs.python.org/3/tutorial/' },
+          { name: 'SQL', required: 3, hours: 18, rationale: 'Essential for relational schema design, indexing, and complex queries.', resourceName: 'SQLZoo Interactive SQL', url: 'https://sqlzoo.net/' },
+          { name: 'REST APIs', required: 3, hours: 16, rationale: 'Standard contract for reliable client-server HTTP communication.', resourceName: 'RESTful API Guide', url: 'https://restfulapi.net/' },
+          { name: 'Databases', required: 2, hours: 14, rationale: 'Covers ACID transactions, normalization, caching, and data integrity.', resourceName: 'PostgreSQL Tutorial', url: 'https://www.postgresql.org/docs/' },
+          { name: 'Node.js/Backend', required: 2, hours: 16, rationale: 'Handles event-driven server logic, auth, and asynchronous I/O.', resourceName: 'Node.js Learn', url: 'https://nodejs.org/en/learn' }
+        ]
+      },
+
+      // AI & Data
+      'Data Analyst': {
+        domain: 'AI & Data',
+        skills: [
+          { name: 'Python', required: 2, hours: 18, rationale: 'Automates data cleaning, transformation, and exploratory analysis.', resourceName: 'Python Official Tutorial', url: 'https://docs.python.org/3/tutorial/' },
+          { name: 'SQL', required: 3, hours: 20, rationale: 'Essential for querying relational databases and extracting business metrics.', resourceName: 'SQLZoo Interactive SQL', url: 'https://sqlzoo.net/' },
+          { name: 'Excel', required: 2, hours: 10, rationale: 'Fastest tool for ad-hoc pivot tables, lookups, and stakeholder reports.', resourceName: 'Microsoft Excel Training', url: 'https://support.microsoft.com/en-us/excel' },
+          { name: 'Statistics', required: 2, hours: 14, rationale: 'Needed for hypothesis testing, A/B tests, and avoiding misleading conclusions.', resourceName: 'Khan Academy Statistics', url: 'https://www.khanacademy.org/math/statistics-probability' },
+          { name: 'Power BI', required: 2, hours: 12, rationale: 'Turns raw tables into interactive executive dashboards and KPI trackers.', resourceName: 'Microsoft Learn Power BI', url: 'https://learn.microsoft.com/en-us/training/powerplatform/power-bi' }
+        ]
+      },
+      'Data Scientist': {
+        domain: 'AI & Data',
+        skills: [
+          { name: 'Python', required: 3, hours: 20, rationale: 'Primary language for modeling, feature engineering, and notebooks.', resourceName: 'Kaggle Learn Python', url: 'https://www.kaggle.com/learn/python' },
+          { name: 'Statistics', required: 3, hours: 20, rationale: 'Backbone of inference, probability distributions, and experiment design.', resourceName: 'Khan Academy Statistics', url: 'https://www.khanacademy.org/math/statistics-probability' },
+          { name: 'Machine Learning', required: 3, hours: 26, rationale: 'Enables predictive modeling across regression, classification, and clustering.', resourceName: 'Google ML Crash Course', url: 'https://developers.google.com/machine-learning/crash-course' },
+          { name: 'SQL', required: 2, hours: 14, rationale: 'Extracts clean feature tables directly from production data warehouses.', resourceName: 'SQLZoo Interactive SQL', url: 'https://sqlzoo.net/' },
+          { name: 'Data Visualization', required: 2, hours: 10, rationale: 'Communicates model insights and trends clearly to decision-makers.', resourceName: 'Storytelling with Data', url: 'https://www.storytellingwithdata.com/' }
+        ]
+      },
+      'AI/ML Engineer': {
+        domain: 'AI & Data',
+        skills: [
+          { name: 'Python', required: 3, hours: 18, rationale: 'Core language for building, training, and serving AI/ML systems.', resourceName: 'Python Official Tutorial', url: 'https://docs.python.org/3/tutorial/' },
+          { name: 'Mathematics', required: 3, hours: 18, rationale: 'Linear algebra and calculus underpin gradients, optimization, and embeddings.', resourceName: '3Blue1Brown Math', url: 'https://www.3blue1brown.com/' },
+          { name: 'Statistics', required: 3, hours: 16, rationale: 'Essential for probability, model evaluation, and uncertainty quantification.', resourceName: 'Khan Academy Statistics', url: 'https://www.khanacademy.org/math/statistics-probability' },
+          { name: 'Machine Learning', required: 3, hours: 24, rationale: 'Covers supervised/unsupervised modeling, cross-validation, and tuning.', resourceName: 'Google ML Crash Course', url: 'https://developers.google.com/machine-learning/crash-course' },
+          { name: 'Deep Learning', required: 3, hours: 24, rationale: 'Powers neural networks for vision, NLP, and generative AI applications.', resourceName: 'PyTorch Tutorials', url: 'https://pytorch.org/tutorials/' }
+        ]
+      },
+      'Machine Learning with Python': {
+        domain: 'AI & Data',
+        skills: [
+          { name: 'Python', required: 3, hours: 18, rationale: 'Core ecosystem for NumPy, Pandas, Scikit-Learn, and PyTorch.', resourceName: 'Python Official Tutorial', url: 'https://docs.python.org/3/tutorial/' },
+          { name: 'NumPy/Pandas', required: 3, hours: 14, rationale: 'Fast vectorized numerical arrays and tabular data wrangling.', resourceName: 'Pandas Official Docs', url: 'https://pandas.pydata.org/docs/' },
+          { name: 'Scikit-Learn', required: 3, hours: 18, rationale: 'Standard Python library for classical ML pipelines and metrics.', resourceName: 'Scikit-Learn Tutorials', url: 'https://scikit-learn.org/stable/tutorial/index.html' },
+          { name: 'Statistics', required: 2, hours: 14, rationale: 'Supports feature selection, hypothesis testing, and model diagnostics.', resourceName: 'Khan Academy Statistics', url: 'https://www.khanacademy.org/math/statistics-probability' },
+          { name: 'Deep Learning', required: 2, hours: 22, rationale: 'Extends Python ML skills to neural networks and modern AI.', resourceName: 'PyTorch Tutorials', url: 'https://pytorch.org/tutorials/' }
+        ]
+      },
+      'AI Prompting & Graphs': {
+        domain: 'AI & Data',
+        skills: [
+          { name: 'Prompt Engineering', required: 3, hours: 12, rationale: 'Drives reliable reasoning, structured outputs, and few-shot steering in LLMs.', resourceName: 'Prompt Engineering Guide', url: 'https://www.promptingguide.ai/' },
+          { name: 'Knowledge Graphs', required: 2, hours: 16, rationale: 'Models structured entity relationships to ground GraphRAG pipelines.', resourceName: 'Neo4j GraphAcademy', url: 'https://graphacademy.neo4j.com/' },
+          { name: 'Python', required: 2, hours: 16, rationale: 'Connects LLM APIs, graph databases, and evaluation scripts.', resourceName: 'Python Official Tutorial', url: 'https://docs.python.org/3/tutorial/' },
+          { name: 'LLM APIs', required: 2, hours: 14, rationale: 'Integrates foundation models securely into real apps and workflows.', resourceName: 'Google AI Docs', url: 'https://ai.google.dev/docs' },
+          { name: 'Data Visualization', required: 2, hours: 10, rationale: 'Helps stakeholders explore nodes, edges, and clusters interactively.', resourceName: 'D3.js Official Docs', url: 'https://d3js.org/' }
+        ]
+      },
+      'Business Analyst': {
+        domain: 'AI & Data',
+        skills: [
+          { name: 'Excel', required: 3, hours: 14, rationale: 'Essential for financial modeling, scenario analysis, and KPI sheets.', resourceName: 'Microsoft Excel Training', url: 'https://support.microsoft.com/en-us/excel' },
+          { name: 'SQL', required: 2, hours: 16, rationale: 'Pulls operational data independently without waiting on engineering.', resourceName: 'SQLZoo Interactive SQL', url: 'https://sqlzoo.net/' },
+          { name: 'Power BI', required: 2, hours: 12, rationale: 'Builds executive dashboards for real-time performance tracking.', resourceName: 'Microsoft Learn Power BI', url: 'https://learn.microsoft.com/en-us/training/powerplatform/power-bi' },
+          { name: 'Business Strategy', required: 2, hours: 10, rationale: 'Aligns data recommendations with revenue, cost, and growth goals.', resourceName: 'Harvard Business Review', url: 'https://hbr.org/' },
+          { name: 'Statistics', required: 2, hours: 12, rationale: 'Quantifies risk, forecasting accuracy, and experiment impact.', resourceName: 'Khan Academy Statistics', url: 'https://www.khanacademy.org/math/statistics-probability' }
+        ]
+      },
+
+      // Business & Marketing
+      'Digital Marketing': {
+        domain: 'Business & Marketing',
+        skills: [
+          { name: 'SEO & SEM', required: 3, hours: 12, rationale: 'Drives sustainable organic search and high-intent paid traffic.', resourceName: 'Google SEO Starter Guide', url: 'https://developers.google.com/search/docs/fundamentals/seo-starter-guide' },
+          { name: 'Content Strategy', required: 2, hours: 10, rationale: 'Aligns messaging across blogs, social media, and email funnels.', resourceName: 'HubSpot Academy', url: 'https://academy.hubspot.com/' },
+          { name: 'Social Media Analytics', required: 2, hours: 12, rationale: 'Measures engagement, attribution, and campaign ROI.', resourceName: 'Google Skillshop', url: 'https://skillshop.withgoogle.com/' },
+          { name: 'Email Marketing', required: 2, hours: 8, rationale: 'Retains leads and nurtures conversions with automated sequences.', resourceName: 'HubSpot Email Guide', url: 'https://academy.hubspot.com/' },
+          { name: 'Excel', required: 2, hours: 10, rationale: 'Tracks budgets, CAC/LTV, and channel performance reports.', resourceName: 'Microsoft Excel Training', url: 'https://support.microsoft.com/en-us/excel' }
+        ]
+      },
+      'Project Management': {
+        domain: 'Business & Marketing',
+        skills: [
+          { name: 'Agile/Scrum', required: 3, hours: 12, rationale: 'Structures iterative sprints, standups, and continuous delivery.', resourceName: 'Scrum Guide Official', url: 'https://scrumguides.org/' },
+          { name: 'Risk Management', required: 2, hours: 10, rationale: 'Identifies schedule, budget, and scope risks before they escalate.', resourceName: 'PMI Free Resources', url: 'https://www.pmi.org/' },
+          { name: 'Stakeholder Communication', required: 3, hours: 10, rationale: 'Keeps sponsors, engineers, and users aligned on priorities.', resourceName: 'Atlassian Agile Coach', url: 'https://www.atlassian.com/agile' },
+          { name: 'Excel', required: 2, hours: 10, rationale: 'Tracks resource allocation, timelines, and status dashboards.', resourceName: 'Microsoft Excel Training', url: 'https://support.microsoft.com/en-us/excel' },
+          { name: 'Budgeting', required: 2, hours: 8, rationale: 'Prevents cost overruns and tracks financial project health.', resourceName: 'Coursera Finance Basics', url: 'https://www.coursera.org/' }
+        ]
+      },
+
+      // Engineering & Web3
+      'IoT & Robotics': {
+        domain: 'Engineering & Web3',
+        skills: [
+          { name: 'C/C++', required: 3, hours: 20, rationale: 'Writes fast, low-level firmware for microcontrollers like Arduino/ESP32.', resourceName: 'Arduino Docs', url: 'https://docs.arduino.cc/' },
+          { name: 'Python', required: 2, hours: 16, rationale: 'Scripts sensors, Raspberry Pi nodes, and robotics control logic.', resourceName: 'Python Official Tutorial', url: 'https://docs.python.org/3/tutorial/' },
+          { name: 'Embedded Systems', required: 2, hours: 16, rationale: 'Integrates hardware interrupts, timers, and real-time operating systems.', resourceName: 'All About Circuits', url: 'https://www.allaboutcircuits.com/' },
+          { name: 'Sensors & Actuators', required: 2, hours: 14, rationale: 'Interfaces physical world inputs (temp, lidar) with motors and relays.', resourceName: 'Adafruit Learn', url: 'https://learn.adafruit.com/' },
+          { name: 'Robotics Kinematics', required: 2, hours: 14, rationale: 'Calculates arm trajectories, joint angles, and robot motion.', resourceName: 'ROS Documentation', url: 'https://docs.ros.org/' }
+        ]
+      },
+      'Blockchain Technology': {
+        domain: 'Engineering & Web3',
+        skills: [
+          { name: 'Solidity', required: 3, hours: 18, rationale: 'Primary language for writing EVM-compatible smart contracts.', resourceName: 'Solidity Documentation', url: 'https://docs.soliditylang.org/' },
+          { name: 'Smart Contracts', required: 3, hours: 20, rationale: 'Encodes decentralized, self-executing logic on blockchains.', resourceName: 'OpenZeppelin Docs', url: 'https://docs.openzeppelin.com/' },
+          { name: 'Cryptography', required: 2, hours: 14, rationale: 'Explains hashing, digital signatures, and public-key security.', resourceName: 'Khan Academy Cryptography', url: 'https://www.khanacademy.org/computing/computer-science/cryptography' },
+          { name: 'JavaScript', required: 2, hours: 16, rationale: 'Connects Web3 wallets and decentralized frontends to nodes.', resourceName: 'JavaScript.info', url: 'https://javascript.info/' },
+          { name: 'Web3 Architecture', required: 2, hours: 12, rationale: 'Understands consensus, RPC nodes, and decentralized storage.', resourceName: 'Ethereum Developer Docs', url: 'https://ethereum.org/en/developers/docs/' }
+        ]
+      },
+      'Cloud Computing': {
+        domain: 'Engineering & Web3',
+        skills: [
+          { name: 'AWS/Azure Fundamentals', required: 3, hours: 18, rationale: 'Core compute, storage, IAM, and serverless building blocks.', resourceName: 'AWS Skill Builder', url: 'https://skillbuilder.aws/' },
+          { name: 'Linux', required: 2, hours: 14, rationale: 'Most cloud servers and containers run on Linux command lines.', resourceName: 'Linux Journey', url: 'https://linuxjourney.com/' },
+          { name: 'Docker', required: 2, hours: 14, rationale: 'Packages apps cleanly so they run identically everywhere.', resourceName: 'Docker Get Started', url: 'https://docs.docker.com/get-started/' },
+          { name: 'Networking', required: 2, hours: 12, rationale: 'Covers DNS, HTTP/TLS, VPCs, load balancers, and firewalls.', resourceName: 'Cloudflare Learning', url: 'https://www.cloudflare.com/learning/' },
+          { name: 'Python', required: 2, hours: 14, rationale: 'Automates cloud provisioning, CI/CD scripts, and monitoring.', resourceName: 'Python Official Tutorial', url: 'https://docs.python.org/3/tutorial/' }
+        ]
+      },
+
+      // Science & Research
+      'Research Scholar': {
+        domain: 'Science & Research',
+        skills: [
+          { name: 'Academic Writing', required: 3, hours: 14, rationale: 'Communicates methodology, findings, and limitations to peer reviewers.', resourceName: 'Overleaf LaTeX Guides', url: 'https://www.overleaf.com/learn' },
+          { name: 'Statistics', required: 3, hours: 18, rationale: 'Validates experimental hypotheses and ensures reproducible results.', resourceName: 'Khan Academy Statistics', url: 'https://www.khanacademy.org/math/statistics-probability' },
+          { name: 'Literature Review', required: 3, hours: 12, rationale: 'Synthesizes prior work to identify novel, publishable research gaps.', resourceName: 'Google Scholar', url: 'https://scholar.google.com/' },
+          { name: 'Python', required: 2, hours: 16, rationale: 'Runs simulations, data processing pipelines, and publication plots.', resourceName: 'Python Official Tutorial', url: 'https://docs.python.org/3/tutorial/' },
+          { name: 'Data Visualization', required: 2, hours: 10, rationale: 'Produces clear, publication-ready charts and diagrams.', resourceName: 'Storytelling with Data', url: 'https://www.storytellingwithdata.com/' }
+        ]
+      },
+      'Genetic Engineering': {
+        domain: 'Science & Research',
+        skills: [
+          { name: 'Molecular Biology', required: 3, hours: 18, rationale: 'Covers DNA replication, transcription, translation, and gene regulation.', resourceName: 'Khan Academy Biology', url: 'https://www.khanacademy.org/science/ap-biology' },
+          { name: 'CRISPR/Gene Editing', required: 2, hours: 16, rationale: 'Core modern toolkit for targeted genome modification.', resourceName: 'NIH MedlinePlus Genetics', url: 'https://medlineplus.gov/genetics/' },
+          { name: 'Bioinformatics', required: 2, hours: 18, rationale: 'Analyzes DNA/RNA sequences and protein structures computationally.', resourceName: 'NCBI Learning Center', url: 'https://www.ncbi.nlm.nih.gov/' },
+          { name: 'Statistics', required: 2, hours: 14, rationale: 'Quantifies experimental significance and biological variance.', resourceName: 'Khan Academy Statistics', url: 'https://www.khanacademy.org/math/statistics-probability' },
+          { name: 'Lab Safety', required: 2, hours: 8, rationale: 'Ensures compliant, safe, and ethically responsible wet-lab research.', resourceName: 'WHO Bioethics', url: 'https://www.who.int/' }
+        ]
+      },
+      'Nanotechnology': {
+        domain: 'Science & Research',
+        skills: [
+          { name: 'Nanomaterials', required: 3, hours: 18, rationale: 'Explains how optical, thermal, and mechanical properties change at nanoscale.', resourceName: 'National Nanotechnology Initiative', url: 'https://www.nano.gov/' },
+          { name: 'Quantum Mechanics Basics', required: 2, hours: 16, rationale: 'Essential for understanding quantum dots, tunneling, and nanoelectronics.', resourceName: 'MIT OpenCourseWare', url: 'https://ocw.mit.edu/' },
+          { name: 'Characterization Techniques', required: 2, hours: 14, rationale: 'Interprets SEM, TEM, and AFM imaging at nanometer resolution.', resourceName: 'NPTEL Free Courses', url: 'https://nptel.ac.in/' },
+          { name: 'Chemistry', required: 2, hours: 14, rationale: 'Supports nanoparticle synthesis, surface functionalization, and stability.', resourceName: 'Khan Academy Chemistry', url: 'https://www.khanacademy.org/science/chemistry' },
+          { name: 'Research Methodology', required: 2, hours: 12, rationale: 'Designs repeatable experiments with rigorous error analysis.', resourceName: 'MIT OpenCourseWare', url: 'https://ocw.mit.edu/' }
+        ]
+      }
+    };
+
+    // =========================================================================
+    // SKILL VERIFICATION QUIZ BANK (14 CORE SKILLS + DYNAMIC FALLBACK)
+    // =========================================================================
+    const QUIZZES = {
+      'Python': {
+        questions: [
+          {
+            id: 'q1',
+            prompt: 'What is the key difference between a Python list and a tuple?',
+            options: [
+              { value: 'a', text: 'Lists can only store numbers, while tuples store any data type.' },
+              { value: 'b', text: 'Lists are mutable (can be modified), while tuples are immutable (cannot be changed).' },
+              { value: 'c', text: 'Tuples automatically sort their elements.' }
+            ],
+            correct: 'b',
+            explanation: 'Lists ([]) are mutable, so you can append or edit elements. Tuples (()) are immutable and protect fixed data.'
+          },
+          {
+            id: 'q2',
+            prompt: 'What will the following Python snippet print?',
+            code: 'nums = [10, 20, 30, 40, 50]\nprint(nums[1:4])',
+            options: [
+              { value: 'a', text: '[10, 20, 30, 40]' },
+              { value: 'b', text: '[20, 30, 40]' },
+              { value: 'c', text: '[20, 30, 40, 50]' }
+            ],
+            correct: 'b',
+            explanation: 'Slicing nums[start:end] starts at index 1 (20) and stops before index 4 (50), returning [20, 30, 40].'
+          },
+          {
+            id: 'q3',
+            prompt: 'Which list comprehension filters only even numbers from nums?',
+            options: [
+              { value: 'a', text: '[x for x in nums if x % 2 == 0]' },
+              { value: 'b', text: '[x for x in nums if x / 2 == 0]' },
+              { value: 'c', text: '[x for x in nums if x % 2 == 1]' }
+            ],
+            correct: 'a',
+            explanation: 'The modulo operator (%) gives the remainder after division. Even numbers satisfy x % 2 == 0.'
+          }
+        ]
+      },
+      'SQL': {
+        questions: [
+          {
+            id: 'q1',
+            prompt: 'Which SQL clause filters rows BEFORE grouping with GROUP BY?',
+            options: [
+              { value: 'a', text: 'HAVING' },
+              { value: 'b', text: 'WHERE' },
+              { value: 'c', text: 'ORDER BY' }
+            ],
+            correct: 'b',
+            explanation: 'WHERE filters individual rows before aggregation, whereas HAVING filters grouped results after GROUP BY.'
+          },
+          {
+            id: 'q2',
+            prompt: 'What does a LEFT JOIN return when there is no match in the right table?',
+            options: [
+              { value: 'a', text: 'It drops the row from the left table.' },
+              { value: 'b', text: 'It keeps the left table row and fills right table columns with NULL.' },
+              { value: 'c', text: 'It throws a SQL syntax error.' }
+            ],
+            correct: 'b',
+            explanation: 'LEFT JOIN preserves every row from the left table and supplies NULL for unmatched columns on the right.'
+          },
+          {
+            id: 'q3',
+            prompt: 'Which query counts the number of unique customers in an orders table?',
+            options: [
+              { value: 'a', text: 'SELECT COUNT(customer_id) FROM orders;' },
+              { value: 'b', text: 'SELECT COUNT(DISTINCT customer_id) FROM orders;' },
+              { value: 'c', text: 'SELECT SUM(DISTINCT customer_id) FROM orders;' }
+            ],
+            correct: 'b',
+            explanation: 'COUNT(DISTINCT column) counts unique non-null values instead of total rows.'
+          }
+        ]
+      },
+      'Excel': {
+        questions: [
+          {
+            id: 'q1',
+            prompt: 'Which symbol locks a cell reference so it does not shift when copied?',
+            options: [
+              { value: 'a', text: '# (e.g., #A#1)' },
+              { value: 'b', text: '$ (e.g., $A$1)' },
+              { value: 'c', text: '@ (e.g., @A@1)' }
+            ],
+            correct: 'b',
+            explanation: 'Dollar signs ($) create absolute references so the column and/or row stays fixed when dragged.'
+          },
+          {
+            id: 'q2',
+            prompt: 'Which function is the modern replacement for VLOOKUP and HLOOKUP?',
+            options: [
+              { value: 'a', text: 'XLOOKUP' },
+              { value: 'b', text: 'CONCAT' },
+              { value: 'c', text: 'COUNTA' }
+            ],
+            correct: 'a',
+            explanation: 'XLOOKUP searches in any direction, defaults to exact match, and avoids column index errors.'
+          },
+          {
+            id: 'q3',
+            prompt: 'What is the main advantage of a PivotTable?',
+            options: [
+              { value: 'a', text: 'It permanently deletes duplicate rows from the source sheet.' },
+              { value: 'b', text: 'It dynamically summarizes and groups large datasets without writing complex formulas.' },
+              { value: 'c', text: 'It converts Excel files into Python scripts.' }
+            ],
+            correct: 'b',
+            explanation: 'PivotTables let you slice, aggregate, and compare large tables interactively in seconds.'
+          }
+        ]
+      },
+      'Statistics': {
+        questions: [
+          {
+            id: 'q1',
+            prompt: 'Which measure of central tendency is least affected by extreme outliers?',
+            options: [
+              { value: 'a', text: 'Mean' },
+              { value: 'b', text: 'Median' },
+              { value: 'c', text: 'Range' }
+            ],
+            correct: 'b',
+            explanation: 'The median is the middle value, so extreme high or low outliers do not skew it like the mean.'
+          },
+          {
+            id: 'q2',
+            prompt: 'In hypothesis testing, what does a p-value less than 0.05 usually indicate?',
+            options: [
+              { value: 'a', text: 'There is a 95% probability the null hypothesis is true.' },
+              { value: 'b', text: 'The observed result is statistically significant under the null hypothesis.' },
+              { value: 'c', text: 'The dataset has zero variance.' }
+            ],
+            correct: 'b',
+            explanation: 'A low p-value (< 0.05) means the observed data would be unlikely if the null hypothesis were true.'
+          },
+          {
+            id: 'q3',
+            prompt: 'What does a correlation coefficient (r) of 0 imply?',
+            options: [
+              { value: 'a', text: 'No linear relationship between the two variables.' },
+              { value: 'b', text: 'One variable causes the other to decrease.' },
+              { value: 'c', text: 'A perfect positive relationship.' }
+            ],
+            correct: 'a',
+            explanation: 'Pearson r measures linear association; r = 0 means no linear relationship (though non-linear patterns may exist).'
+          }
+        ]
+      },
+      'Prompt Engineering': {
+        questions: [
+          {
+            id: 'q1',
+            prompt: 'Why is few-shot prompting often more reliable than zero-shot prompting?',
+            options: [
+              { value: 'a', text: 'It permanently retrains the LLM weights during the request.' },
+              { value: 'b', text: 'It provides 2–5 input/output examples in-context to guide format and reasoning.' },
+              { value: 'c', text: 'It removes the need for any task instructions.' }
+            ],
+            correct: 'b',
+            explanation: 'Few-shot prompting steers the model in-context with concrete examples, improving consistency and accuracy.'
+          },
+          {
+            id: 'q2',
+            prompt: 'What is the main advantage of combining Knowledge Graphs with RAG (GraphRAG)?',
+            options: [
+              { value: 'a', text: 'It captures explicit relationships between entities for multi-hop, grounded answers.' },
+              { value: 'b', text: 'It increases model temperature so answers are more random.' },
+              { value: 'c', text: 'It replaces the need to store any source data.' }
+            ],
+            correct: 'a',
+            explanation: 'Knowledge graphs model structured relationships, allowing RAG pipelines to retrieve connected facts accurately.'
+          },
+          {
+            id: 'q3',
+            prompt: 'Which prompt strategy best reduces hallucinations on private documents?',
+            options: [
+              { value: 'a', text: 'Ask the model to guess if it is unsure.' },
+              { value: 'b', text: 'Ground the prompt with retrieved excerpts and instruct it to say "I don\'t know" if missing.' },
+              { value: 'c', text: 'Use shorter prompts without providing any context.' }
+            ],
+            correct: 'b',
+            explanation: 'Explicit grounding plus an abstention instruction prevents the model from fabricating unsupported facts.'
+          }
+        ]
+      },
+      'JavaScript': {
+        questions: [
+          {
+            id: 'q1',
+            prompt: 'Which keyword declares a block-scoped variable whose value can be reassigned?',
+            options: [
+              { value: 'a', text: 'const' },
+              { value: 'b', text: 'let' },
+              { value: 'c', text: 'var' }
+            ],
+            correct: 'b',
+            explanation: 'let is block-scoped and reassignable, while const prevents reassignment and var is function-scoped.'
+          },
+          {
+            id: 'q2',
+            prompt: 'What does === compare in JavaScript?',
+            options: [
+              { value: 'a', text: 'Value only (with type coercion).' },
+              { value: 'b', text: 'Both value and data type strictly.' },
+              { value: 'c', text: 'Memory address only.' }
+            ],
+            correct: 'b',
+            explanation: 'Strict equality (===) checks both value and type without converting operands.'
+          },
+          {
+            id: 'q3',
+            prompt: 'Which array method returns a new array containing only items that pass a test?',
+            options: [
+              { value: 'a', text: 'filter()' },
+              { value: 'b', text: 'forEach()' },
+              { value: 'c', text: 'push()' }
+            ],
+            correct: 'a',
+            explanation: 'filter() creates a new array with all elements for which the callback returns true.'
+          }
+        ]
+      },
+      'HTML/CSS': {
+        questions: [
+          {
+            id: 'q1',
+            prompt: 'Which HTML element is most semantic for primary navigation links?',
+            options: [
+              { value: 'a', text: '<div>' },
+              { value: 'b', text: '<nav>' },
+              { value: 'c', text: '<span>' }
+            ],
+            correct: 'b',
+            explanation: '<nav> communicates navigation structure to browsers and screen readers.'
+          },
+          {
+            id: 'q2',
+            prompt: 'Which CSS property makes a container use Flexbox layout?',
+            options: [
+              { value: 'a', text: 'position: flex;' },
+              { value: 'b', text: 'display: flex;' },
+              { value: 'c', text: 'float: flex;' }
+            ],
+            correct: 'b',
+            explanation: 'display: flex activates Flexbox on the container for flexible 1D alignment.'
+          },
+          {
+            id: 'q3',
+            prompt: 'What does box-sizing: border-box do?',
+            options: [
+              { value: 'a', text: 'Includes padding and border inside an element\'s declared width and height.' },
+              { value: 'b', text: 'Removes all margins from the element.' },
+              { value: 'c', text: 'Centers the element horizontally.' }
+            ],
+            correct: 'a',
+            explanation: 'border-box prevents padding and borders from unexpectedly expanding an element beyond its set width.'
+          }
+        ]
+      },
+      'React': {
+        questions: [
+          {
+            id: 'q1',
+            prompt: 'Which hook manages local component state in a functional React component?',
+            options: [
+              { value: 'a', text: 'useState' },
+              { value: 'b', text: 'useClass' },
+              { value: 'c', text: 'useStyle' }
+            ],
+            correct: 'a',
+            explanation: 'useState returns the current state value and a setter function that triggers a re-render.'
+          },
+          {
+            id: 'q2',
+            prompt: 'Why should list items in React include a unique key prop?',
+            options: [
+              { value: 'a', text: 'To encrypt the list data.' },
+              { value: 'b', text: 'To help React efficiently track which items changed, were added, or were removed.' },
+              { value: 'c', text: 'To apply CSS animations automatically.' }
+            ],
+            correct: 'b',
+            explanation: 'Stable keys let React reconcile list updates accurately and avoid unnecessary DOM work.'
+          },
+          {
+            id: 'q3',
+            prompt: 'How do you pass data from a parent component to a child component?',
+            options: [
+              { value: 'a', text: 'Via props' },
+              { value: 'b', text: 'By mutating the DOM directly' },
+              { value: 'c', text: 'Using CSS classes' }
+            ],
+            correct: 'a',
+            explanation: 'Props provide one-way read-only data flow from parent components to child components.'
+          }
+        ]
+      },
+      'Machine Learning': {
+        questions: [
+          {
+            id: 'q1',
+            prompt: 'What is overfitting in machine learning?',
+            options: [
+              { value: 'a', text: 'A model performs well on training data but poorly on unseen test data.' },
+              { value: 'b', text: 'A model takes too long to download.' },
+              { value: 'c', text: 'A model has too few parameters to capture basic patterns.' }
+            ],
+            correct: 'a',
+            explanation: 'Overfitting occurs when a model memorizes training noise rather than learning generalizable patterns.'
+          },
+          {
+            id: 'q2',
+            prompt: 'Which problem type predicts a continuous numeric value (like house price)?',
+            options: [
+              { value: 'a', text: 'Classification' },
+              { value: 'b', text: 'Regression' },
+              { value: 'c', text: 'Clustering' }
+            ],
+            correct: 'b',
+            explanation: 'Regression predicts continuous numerical outputs, while classification predicts discrete categories.'
+          },
+          {
+            id: 'q3',
+            prompt: 'Why do we split data into training and testing sets?',
+            options: [
+              { value: 'a', text: 'To evaluate how well the model generalizes to unseen data.' },
+              { value: 'b', text: 'To double the size of the dataset.' },
+              { value: 'c', text: 'To eliminate the need for feature scaling.' }
+            ],
+            correct: 'a',
+            explanation: 'Holding out a test set gives an unbiased estimate of real-world model performance.'
+          }
+        ]
+      },
+      'Power BI': {
+        questions: [
+          {
+            id: 'q1',
+            prompt: 'Which language is used to create calculated columns and measures in Power BI?',
+            options: [
+              { value: 'a', text: 'DAX (Data Analysis Expressions)' },
+              { value: 'b', text: 'HTML' },
+              { value: 'c', text: 'CSS' }
+            ],
+            correct: 'a',
+            explanation: 'DAX is Power BI\'s formula language for dynamic aggregations and business metrics.'
+          },
+          {
+            id: 'q2',
+            prompt: 'What is Power Query primarily used for in Power BI?',
+            options: [
+              { value: 'a', text: 'Cleaning, shaping, and transforming raw data before loading.' },
+              { value: 'b', text: 'Designing color themes.' },
+              { value: 'c', text: 'Sending scheduled emails.' }
+            ],
+            correct: 'a',
+            explanation: 'Power Query handles ETL (Extract, Transform, Load) steps reproducibly.'
+          },
+          {
+            id: 'q3',
+            prompt: 'Which schema design is generally recommended for Power BI data models?',
+            options: [
+              { value: 'a', text: 'Star schema (fact table linked to dimension tables).' },
+              { value: 'b', text: 'A single unorganized spreadsheet with no relationships.' },
+              { value: 'c', text: 'Circular many-to-many joins everywhere.' }
+            ],
+            correct: 'a',
+            explanation: 'A star schema keeps relationships simple, filters fast, and DAX formulas easy to maintain.'
+          }
+        ]
+      },
+      'Responsive Design': {
+        questions: [
+          {
+            id: 'q1',
+            prompt: 'Which HTML meta tag ensures a website scales properly on mobile viewports?',
+            options: [
+              { value: 'a', text: '<meta name="viewport" content="width=device-width, initial-scale=1.0">' },
+              { value: 'b', text: '<meta name="mobile" content="true">' },
+              { value: 'c', text: '<meta charset="responsive">' }
+            ],
+            correct: 'a',
+            explanation: 'The viewport meta tag tells mobile browsers to match the page width to the device screen width.'
+          },
+          {
+            id: 'q2',
+            prompt: 'Which CSS feature applies different styles based on screen width breakpoints?',
+            options: [
+              { value: 'a', text: '@media queries' },
+              { value: 'b', text: '@keyframes' },
+              { value: 'c', text: '@import' }
+            ],
+            correct: 'a',
+            explanation: 'CSS @media queries let you adapt layout, font sizes, and spacing for phones, tablets, and desktops.'
+          },
+          {
+            id: 'q3',
+            prompt: 'Why is a mobile-first CSS approach widely recommended?',
+            options: [
+              { value: 'a', text: 'It starts with clean, compact layouts for small screens and progressively enhances for larger ones.' },
+              { value: 'b', text: 'It prevents desktop users from seeing images.' },
+              { value: 'c', text: 'It disables JavaScript on mobile devices.' }
+            ],
+            correct: 'a',
+            explanation: 'Mobile-first design keeps base styles lightweight and simplifies responsive overrides.'
+          }
+        ]
+      },
+      'REST APIs': {
+        questions: [
+          {
+            id: 'q1',
+            prompt: 'Which HTTP method is typically used to retrieve data without modifying server state?',
+            options: [
+              { value: 'a', text: 'GET' },
+              { value: 'b', text: 'POST' },
+              { value: 'c', text: 'DELETE' }
+            ],
+            correct: 'a',
+            explanation: 'GET is safe and idempotent—it reads resources without changing data on the server.'
+          },
+          {
+            id: 'q2',
+            prompt: 'What does an HTTP status code of 404 indicate?',
+            options: [
+              { value: 'a', text: 'Request succeeded.' },
+              { value: 'b', text: 'The requested resource was not found.' },
+              { value: 'c', text: 'The server crashed with an internal error.' }
+            ],
+            correct: 'b',
+            explanation: '404 Not Found means the server could not locate a resource at the requested endpoint.'
+          },
+          {
+            id: 'q3',
+            prompt: 'What does "stateless" mean in REST architecture?',
+            options: [
+              { value: 'a', text: 'Each request must contain all the information needed to process it independently.' },
+              { value: 'b', text: 'The API cannot connect to a database.' },
+              { value: 'c', text: 'Only GET requests are allowed.' }
+            ],
+            correct: 'a',
+            explanation: 'Statelessness ensures servers do not store client session state between requests, improving scalability.'
+          }
+        ]
+      },
+      'Databases': {
+        questions: [
+          {
+            id: 'q1',
+            prompt: 'What is the main purpose of a primary key in a relational database table?',
+            options: [
+              { value: 'a', text: 'To uniquely identify each row in the table.' },
+              { value: 'b', text: 'To encrypt the entire database automatically.' },
+              { value: 'c', text: 'To store duplicate values faster.' }
+            ],
+            correct: 'a',
+            explanation: 'A primary key guarantees every record is uniquely identifiable and cannot be NULL.'
+          },
+          {
+            id: 'q2',
+            prompt: 'Why do developers add an index to a frequently queried column?',
+            options: [
+              { value: 'a', text: 'To speed up read/lookup queries on large tables.' },
+              { value: 'b', text: 'To reduce disk usage to zero.' },
+              { value: 'c', text: 'To delete unused rows automatically.' }
+            ],
+            correct: 'a',
+            explanation: 'Indexes let the database locate matching rows rapidly instead of scanning the entire table.'
+          },
+          {
+            id: 'q3',
+            prompt: 'What does the "A" stand for in ACID database transactions?',
+            options: [
+              { value: 'a', text: 'Atomicity (all operations succeed together or roll back together).' },
+              { value: 'b', text: 'Availability' },
+              { value: 'c', text: 'Authentication' }
+            ],
+            correct: 'a',
+            explanation: 'Atomicity ensures partial updates never leave the database in a corrupted state.'
+          }
+        ]
+      },
+      'Node.js/Backend': {
+        questions: [
+          {
+            id: 'q1',
+            prompt: 'What makes Node.js well-suited for I/O-heavy backend applications?',
+            options: [
+              { value: 'a', text: 'Its non-blocking, event-driven architecture.' },
+              { value: 'b', text: 'It only runs inside web browsers.' },
+              { value: 'c', text: 'It disables asynchronous requests.' }
+            ],
+            correct: 'a',
+            explanation: 'The Node.js event loop handles many concurrent network and I/O operations efficiently without blocking.'
+          },
+          {
+            id: 'q2',
+            prompt: 'What is middleware in a backend framework like Express.js?',
+            options: [
+              { value: 'a', text: 'Functions that run between receiving a request and sending a response (e.g., auth, logging).' },
+              { value: 'b', text: 'CSS stylesheets applied on the server.' },
+              { value: 'c', text: 'A replacement for SQL databases.' }
+            ],
+            correct: 'a',
+            explanation: 'Middleware inspects, validates, logs, or transforms requests and responses in a pipeline.'
+          },
+          {
+            id: 'q3',
+            prompt: 'Where should sensitive API keys and database passwords be stored in a backend app?',
+            options: [
+              { value: 'a', text: 'In environment variables (.env excluded from Git), never hardcoded in source control.' },
+              { value: 'b', text: 'Inside frontend HTML files.' },
+              { value: 'c', text: 'In public README.md files.' }
+            ],
+            correct: 'a',
+            explanation: 'Environment variables keep secrets out of version control and separate config from code.'
+          }
+        ]
+      }
+    };
+
+    // Dynamic fallback quiz generator for any other skill selected as known
+    function getQuizForSkill(skillName) {
+      if (QUIZZES[skillName]) {
+        return QUIZZES[skillName];
+      }
+      return {
+        questions: [
+          {
+            id: 'q1',
+            prompt: `When applying ${skillName} in a real project, what is the best first step?`,
+            options: [
+              { value: 'a', text: 'Skip planning and build everything at once.' },
+              { value: 'b', text: `Define the goal, constraints, and measurable success criteria before using ${skillName}.` },
+              { value: 'c', text: 'Avoid documenting your approach or assumptions.' }
+            ],
+            correct: 'b',
+            explanation: `Strong practitioners in ${skillName} start by clarifying objectives, constraints, and expected outcomes.`
+          },
+          {
+            id: 'q2',
+            prompt: `How do you reliably validate your work in ${skillName}?`,
+            options: [
+              { value: 'a', text: 'Test against edge cases, verify outputs with data, and seek peer review.' },
+              { value: 'b', text: 'Assume the first draft has no errors.' },
+              { value: 'c', text: 'Only check whether it looks finished on the surface.' }
+            ],
+            correct: 'a',
+            explanation: `Testing edge cases and reviewing results ensures your ${skillName} work is accurate and trustworthy.`
+          },
+          {
+            id: 'q3',
+            prompt: `Which habit best distinguishes an Intermediate/Advanced ${skillName} practitioner from a Beginner?`,
+            options: [
+              { value: 'a', text: 'Memorizing buzzwords without practicing.' },
+              { value: 'b', text: 'Explaining trade-offs clearly and adapting methods to unfamiliar problems.' },
+              { value: 'c', text: 'Refusing to update workflows when tools improve.' }
+            ],
+            correct: 'b',
+            explanation: `Real competency in ${skillName} shows up in diagnosing trade-offs and solving novel problems.`
+          }
+        ]
+      };
+    }
+
+    // =========================================================================
+    // STATE (Transferable skills live in a single map keyed by skill name)
+    // =========================================================================
+    const state = {
+      studentName: '',
+      career: 'Data Analyst',
+      dailyHours: 1.5,
+      skills: {},
+      verifiedSkills: {},
+      activeQuiz: ''
+    };
+
+    function getKnownSkills() {
+      return Object.entries(state.skills)
+        .filter(([, level]) => typeof level === 'number' && level > 0)
+        .map(([name, level]) => ({ name, level }))
+        .sort((a, b) => a.name.localeCompare(b.name));
+    }
+
+    // =========================================================================
+    // NAVIGATION & DEMO PROFILE
+    // =========================================================================
+    function switchTab(tabId) {
+      document.querySelectorAll('.nav-tab').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tab === tabId);
+      });
+      document.querySelectorAll('.view-section').forEach(sec => {
+        sec.classList.toggle('active', sec.id === `view-${tabId}`);
+      });
+      if (tabId === 'quiz') {
+        renderQuiz();
+      } else if (tabId === 'gap' || tabId === 'roadmap') {
+        renderAnalysisAndRoadmap();
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function loadDemoProfile() {
+      state.studentName = 'Alex';
+      state.career = 'Data Analyst';
+      state.dailyHours = 1.5;
+      state.skills = {
+        'Python': 2,
+        'SQL': 1,
+        'Excel': 1,
+        'Statistics': 0,
+        'Power BI': 0
+      };
+      state.verifiedSkills = {};
+      state.activeQuiz = 'Python';
+      renderAll();
+      showToast('Demo profile loaded for Alex (Data Analyst).', 'success');
+    }
+
+    // =========================================================================
+    // INPUT HANDLERS & SAFE DAILY HOURS VALIDATION
+    // =========================================================================
+    function updateStudentName(val) {
+      state.studentName = val;
+      renderAnalysisAndRoadmap();
+    }
+
+    function changeCareer(newCareer) {
+      if (!CAREERS[newCareer]) return;
+      state.career = newCareer;
+      renderSkillInputs();
+      renderAnalysisAndRoadmap();
+      renderQuiz();
+      showToast(`Switched target career to ${newCareer}. Transferable skills kept!`, 'info');
+    }
+
+    function getSafeDailyHours() {
+      const n = Number(state.dailyHours);
+      if (!Number.isFinite(n) || n < 0.5) return 1.0;
+      if (n > 12) return 12;
+      return n;
+    }
+
+    function updateDailyHours(raw) {
+      const warningEl = document.getElementById('hours-warning');
+      const parsed = Number(raw);
+      if (raw === '' || !Number.isFinite(parsed) || parsed < 0.5) {
+        state.dailyHours = 1.0;
+        warningEl.style.display = 'block';
+        warningEl.textContent = 'Invalid or empty hours detected. Safely defaulting to 1.0 hr/day to prevent division errors.';
+      } else if (parsed > 12) {
+        state.dailyHours = 12;
+        warningEl.style.display = 'block';
+        warningEl.textContent = 'Maximum daily study hours capped at 12.0 hrs/day.';
+      } else {
+        state.dailyHours = parsed;
+        warningEl.style.display = 'none';
+      }
+      renderAnalysisAndRoadmap();
+    }
+
+    function enforceDailyHoursDisplay() {
+      const input = document.getElementById('daily-hours');
+      input.value = getSafeDailyHours();
+    }
+
+    function setSkillLevel(skillName, val) {
+      const level = Number(val);
+      state.skills[skillName] = Number.isFinite(level) ? level : 0;
+      // Clear verified badge if user manually edits a skill level
+      if (state.verifiedSkills[skillName] !== undefined && state.verifiedSkills[skillName] !== state.skills[skillName]) {
+        delete state.verifiedSkills[skillName];
+      }
+      renderSkillInputs();
+      renderAnalysisAndRoadmap();
+      renderQuiz();
+    }
+
+    // =========================================================================
+    // RENDER PROFILE SKILL INPUTS
+    // =========================================================================
+    function buildSkillRowHTML(skillName, requiredLevel) {
+      const current = state.skills[skillName] ?? 0;
+      const isVerified = state.verifiedSkills[skillName] !== undefined;
+      const safeName = skillName.replace(/'/g, "\\'");
+      return `
+        <div class="skill-input-row">
+          <div class="skill-input-meta">
+            <div class="skill-name">
+              <span>${skillName}</span>
+              ${isVerified ? `<span class="pill pill-success">&#10003; Verified</span>` : ''}
+            </div>
+            <div class="help-text">
+              ${requiredLevel !== null ? `Required: <strong>${LEVEL_LABELS[requiredLevel]}</strong>` : 'Transferable across tracks'}
+            </div>
+          </div>
+          <div class="skill-input-control">
+            <select class="form-select" aria-label="${skillName} proficiency" onchange="setSkillLevel('${safeName}', this.value)">
+              <option value="0" ${current === 0 ? 'selected' : ''}>Not assessed</option>
+              <option value="1" ${current === 1 ? 'selected' : ''}>Beginner</option>
+              <option value="2" ${current === 2 ? 'selected' : ''}>Intermediate</option>
+              <option value="3" ${current === 3 ? 'selected' : ''}>Advanced</option>
+            </select>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderSkillInputs() {
+      const careerObj = CAREERS[state.career];
+      document.getElementById('profile-career-label').textContent = state.career;
+
+      const careerSkillNames = new Set(careerObj.skills.map(s => s.name));
+      document.getElementById('career-skills-inputs').innerHTML = careerObj.skills
+        .map(s => buildSkillRowHTML(s.name, s.required))
+        .join('');
+
+      const extraTransferable = TRANSFERABLE_SKILLS.filter(name => !careerSkillNames.has(name));
+      document.getElementById('transferable-skills-inputs').innerHTML = extraTransferable
+        .map(name => buildSkillRowHTML(name, null))
+        .join('');
+
+      const knownCount = getKnownSkills().length;
+      document.getElementById('profile-known-count').textContent = `${knownCount} Known ${knownCount === 1 ? 'Skill' : 'Skills'}`;
+    }
+
+    // =========================================================================
+    // SKILL-GAP ANALYSIS & ADAPTIVE ROADMAP
+    // =========================================================================
+    function analyzeSkills() {
+      const careerObj = CAREERS[state.career];
+      let totalRequired = 0;
+      let totalAchieved = 0;
+      const missing = [];
+      const weak = [];
+      const met = [];
+      const breakdown = [];
+
+      careerObj.skills.forEach(req => {
+        const current = state.skills[req.name] ?? 0;
+        const capped = Math.min(current, req.required);
+        totalRequired += req.required;
+        totalAchieved += capped;
+
+        let status = 'met';
+        if (current === 0) {
+          status = 'missing';
+          missing.push({ ...req, current, hoursNeeded: req.hours });
+        } else if (current < req.required) {
+          status = 'weak';
+          const ratio = (req.required - current) / req.required;
+          weak.push({ ...req, current, hoursNeeded: Math.max(2, Math.ceil(req.hours * ratio)) });
+        } else {
+          met.push({ ...req, current });
+        }
+
+        breakdown.push({ ...req, current, status });
+      });
+
+      const rawPct = totalRequired > 0 ? Math.round((totalAchieved / totalRequired) * 100) : 0;
+      const readiness = Math.max(0, Math.min(100, rawPct));
+      return { readiness, missing, weak, met, breakdown };
+    }
+
+    function markSkillCompleted(skillName, requiredLevel) {
+      state.skills[skillName] = Math.max(state.skills[skillName] ?? 0, requiredLevel);
+      state.verifiedSkills[skillName] = state.skills[skillName];
+      renderSkillInputs();
+      renderAnalysisAndRoadmap();
+      renderQuiz();
+      showToast(`Completed "${skillName}"! Readiness score updated.`, 'success');
+    }
+
+    function renderAnalysisAndRoadmap() {
+      const report = analyzeSkills();
+      const studentDisplay = state.studentName.trim() || 'Student';
+      const dailyHours = getSafeDailyHours();
+
+      // Header pill
+      document.getElementById('header-readiness-pill').textContent = `Readiness: ${report.readiness}%`;
+
+      // Gap report stats
+      document.getElementById('gap-career-title').textContent = state.career;
+      document.getElementById('gap-student-subtitle').textContent =
+        `Analysis for ${studentDisplay} • Domain: ${CAREERS[state.career].domain}`;
+      document.getElementById('stat-readiness').textContent = `${report.readiness}%`;
+      document.getElementById('stat-missing').textContent = report.missing.length;
+      document.getElementById('stat-weak').textContent = report.weak.length;
+      document.getElementById('stat-met').textContent = report.met.length;
+      document.getElementById('progress-label').textContent = `${report.readiness}%`;
+      document.getElementById('readiness-progress-bar').style.width = `${report.readiness}%`;
+
+      // Breakdown table
+      const tbody = document.getElementById('gap-table-body');
+      tbody.innerHTML = report.breakdown.map(item => {
+        const isVerified = state.verifiedSkills[item.name] !== undefined;
+        let statusPill = '<span class="pill pill-success">Met</span>';
+        if (item.status === 'missing') statusPill = '<span class="pill pill-danger">Missing</span>';
+        else if (item.status === 'weak') statusPill = '<span class="pill pill-warning">Weak</span>';
+        return `
+          <tr>
+            <td><strong>${item.name}</strong></td>
+            <td>
+              ${LEVEL_LABELS[item.current]}
+              ${isVerified ? `<span class="pill pill-success" style="margin-left:4px;">&#10003; Verified</span>` : ''}
+            </td>
+            <td>${LEVEL_LABELS[item.required]}</td>
+            <td>${statusPill}</td>
+            <td class="text-muted">${item.rationale}</td>
+          </tr>
+        `;
+      }).join('');
+
+      // Adaptive Roadmap (prioritize missing first, then weak)
+      const queue = [
+        ...report.missing.map(s => ({ ...s, priority: 'missing' })),
+        ...report.weak.map(s => ({ ...s, priority: 'weak' }))
+      ];
+      const totalHours = queue.reduce((sum, s) => sum + s.hoursNeeded, 0);
+      const totalDays = totalHours > 0 ? Math.ceil(totalHours / dailyHours) : 0;
+
+      document.getElementById('roadmap-timeline-pill').textContent =
+        `${totalHours} hrs total • ${totalDays} ${totalDays === 1 ? 'day' : 'days'} @ ${dailyHours} hr/day`;
+      document.getElementById('roadmap-summary-text').textContent =
+        queue.length > 0
+          ? `Prioritized plan for ${studentDisplay} to reach 100% readiness in ${state.career}.`
+          : `Congratulations ${studentDisplay}! You have met all required skills for ${state.career}.`;
+
+      const listEl = document.getElementById('roadmap-list');
+      if (queue.length === 0) {
+        listEl.innerHTML = `
+          <div class="empty-quiz-state" style="background: var(--success-light); border-color: #6ee7b7;">
+            <div style="font-size: 2rem; margin-bottom: 6px;">&#127881;</div>
+            <h3 style="margin: 0 0 6px; color: #065f46;">100% Career Ready for ${state.career}!</h3>
+            <p class="text-sm" style="margin: 0; color: #047857;">
+              You have completed every required skill. Try switching to another career track to see how your transferable skills carry over.
+            </p>
+          </div>
+        `;
+      } else {
+        listEl.innerHTML = queue.map((item, idx) => {
+          const daysForSkill = Math.ceil(item.hoursNeeded / dailyHours);
+          const safeName = item.name.replace(/'/g, "\\'");
+          return `
+            <div class="roadmap-card ${item.priority}">
+              <div class="roadmap-info">
+                <div class="flex-row mb-2">
+                  <span class="pill ${item.priority === 'missing' ? 'pill-danger' : 'pill-warning'}">
+                    Step ${idx + 1} &bull; ${item.priority === 'missing' ? 'Missing Skill' : 'Weak Skill'}
+                  </span>
+                  <span class="pill pill-neutral">~${item.hoursNeeded} hrs (${daysForSkill} ${daysForSkill === 1 ? 'day' : 'days'})</span>
+                </div>
+                <h3 style="margin: 0 0 4px; font-size: 1.05rem;">${item.name}</h3>
+                <p class="text-sm text-muted" style="margin: 0 0 8px;">
+                  Goal: Move from <strong>${LEVEL_LABELS[item.current]}</strong> to <strong>${LEVEL_LABELS[item.required]}</strong>. ${item.rationale}
+                </p>
+                <div class="text-sm">
+                  Free resource:
+                  <a href="${item.url}" target="_blank" rel="noopener noreferrer" style="color: var(--primary); font-weight: 600;">
+                    ${item.resourceName} &#8599;
+                  </a>
+                </div>
+              </div>
+              <div class="roadmap-actions">
+                <button type="button" class="btn btn-success btn-sm" onclick="markSkillCompleted('${safeName}', ${item.required})">
+                  &#10003; I completed this skill
+                </button>
+                <a href="${item.url}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
+                  Open Free Resource
+                </a>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+    }
+
+    // =========================================================================
+    // DYNAMIC SKILL VERIFICATION QUIZ (ONLY KNOWN SKILLS)
+    // =========================================================================
+    function selectQuiz(skillName) {
+      const known = getKnownSkills();
+      if (!known.some(s => s.name === skillName)) {
+        state.activeQuiz = known.length > 0 ? known[0].name : '';
+      } else {
+        state.activeQuiz = skillName;
+      }
+      renderQuiz();
+    }
+
+    function renderQuiz() {
+      const known = getKnownSkills();
+      const emptyEl = document.getElementById('quiz-empty-state');
+      const activeContainer = document.getElementById('quiz-active-container');
+      const counterEl = document.getElementById('quiz-progress-counter');
+
+      if (known.length === 0) {
+        state.activeQuiz = '';
+        emptyEl.style.display = 'block';
+        activeContainer.style.display = 'none';
+        counterEl.style.display = 'none';
+        return;
+      }
+
+      emptyEl.style.display = 'none';
+      activeContainer.style.display = 'block';
+      counterEl.style.display = 'inline-flex';
+
+      if (!known.some(s => s.name === state.activeQuiz)) {
+        state.activeQuiz = known[0].name;
+      }
+
+      const selectEl = document.getElementById('quiz-skill-select');
+      selectEl.innerHTML = known.map(s =>
+        `<option value="${s.name.replace(/"/g, '&quot;')}" ${s.name === state.activeQuiz ? 'selected' : ''}>${s.name} (${LEVEL_LABELS[s.level]})</option>`
+      ).join('');
+
+      const switcherEl = document.getElementById('quiz-switcher');
+      switcherEl.innerHTML = known.map(s =>
+        `<button type="button" class="quiz-switch-btn ${s.name === state.activeQuiz ? 'active' : ''}" onclick="selectQuiz('${s.name.replace(/'/g, "\\'")}')">${s.name} (${LEVEL_LABELS[s.level]})</button>`
+      ).join('');
+
+      const quiz = getQuizForSkill(state.activeQuiz);
+      const currentLevel = state.skills[state.activeQuiz] ?? 0;
+
+      document.getElementById('quiz-current-info').innerHTML =
+        `Verifying: <strong>${state.activeQuiz}</strong> (currently <strong>${LEVEL_LABELS[currentLevel]}</strong>). Scoring: 0–1 = Beginner, 2 = Intermediate, 3 = Advanced.`;
+      document.getElementById('quiz-result-banner').style.display = 'none';
+
+      const container = document.getElementById('quiz-questions-list');
+      container.innerHTML = quiz.questions.map((q, idx) => `
+        <div class="quiz-question">
+          <div class="flex-row mb-2">
+            <span class="pill pill-primary">Question ${idx + 1}</span>
+            <strong>${q.prompt}</strong>
+          </div>
+          ${q.code ? `<pre><code>${q.code}</code></pre>` : ''}
+          ${q.options.map(opt => `
+            <label class="quiz-option">
+              <input type="radio" name="${q.id}" value="${opt.value}" onchange="updateQuizProgress()" />
+              <span class="text-sm">${opt.text}</span>
+            </label>
+          `).join('')}
+          <div id="fb-${q.id}" class="quiz-feedback" style="display:none;"></div>
+        </div>
+      `).join('');
+
+      updateQuizProgress();
+    }
+
+    function updateQuizProgress() {
+      if (!state.activeQuiz) return;
+      const quiz = getQuizForSkill(state.activeQuiz);
+      let answered = 0;
+      quiz.questions.forEach(q => {
+        if (document.querySelector(`input[name="${q.id}"]:checked`)) {
+          answered++;
+        }
+      });
+
+      const total = quiz.questions.length;
+      document.getElementById('quiz-progress-counter').textContent = `Answered ${answered} / ${total}`;
+      const btn = document.getElementById('quiz-submit-btn');
+      btn.disabled = answered < total;
+      btn.textContent = answered < total ? `Submit Quiz (${answered} / ${total})` : 'Submit & Verify Skill';
+    }
+
+    function submitQuiz() {
+      if (!state.activeQuiz) return;
+      const skillKey = state.activeQuiz;
+      const quiz = getQuizForSkill(skillKey);
+      const prevLevel = state.skills[skillKey] ?? 0;
+
+      const answers = quiz.questions.map(q => document.querySelector(`input[name="${q.id}"]:checked`)?.value);
+      if (answers.some(a => !a)) {
+        showToast('Please answer all 3 questions before submitting.', 'warning');
+        return;
+      }
+
+      let score = 0;
+      quiz.questions.forEach((q, idx) => {
+        const isCorrect = answers[idx] === q.correct;
+        if (isCorrect) score++;
+        const fb = document.getElementById(`fb-${q.id}`);
+        fb.style.display = 'block';
+        fb.className = `quiz-feedback ${isCorrect ? 'correct' : 'incorrect'}`;
+        fb.innerHTML = `${isCorrect ? '&#10003; Correct! ' : '&#10007; Not quite. '}${q.explanation}`;
+      });
+
+      const newLevel = score === 3 ? 3 : score === 2 ? 2 : 1;
+      state.skills[skillKey] = newLevel;
+      state.verifiedSkills[skillKey] = newLevel;
+
+      const banner = document.getElementById('quiz-result-banner');
+      banner.style.display = 'block';
+      banner.innerHTML = `
+        <div style="font-size: 0.78rem; font-weight: 800; color: var(--success); text-transform: uppercase;">
+          Verification Complete
+        </div>
+        <h3 style="margin: 4px 0; font-size: 1.08rem;">
+          Level adjusted from <strong>${LEVEL_LABELS[prevLevel]}</strong> to <strong>${LEVEL_LABELS[newLevel]}</strong> based on quiz score (${score}/3).
+        </h3>
+        <p class="text-sm text-muted" style="margin: 0;">
+          Your verified <strong>${skillKey}</strong> badge is now applied across your profile, Skill-Gap Analysis, and Adaptive Roadmap.
+        </p>
+      `;
+
+      renderSkillInputs();
+      renderAnalysisAndRoadmap();
+      banner.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      showToast(`${skillKey} verified as ${LEVEL_LABELS[newLevel]} (${score}/3)!`, 'success');
+    }
+
+    function clearQuizAnswers() {
+      document.querySelectorAll('#quiz-questions-list input[type="radio"]').forEach(r => r.checked = false);
+      document.querySelectorAll('#quiz-questions-list .quiz-feedback').forEach(el => el.style.display = 'none');
+      document.getElementById('quiz-result-banner').style.display = 'none';
+      updateQuizProgress();
+    }
+
+    // =========================================================================
+    // TOAST & INIT
+    // =========================================================================
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      el.className = `toast ${type}`;
+      el.textContent = message;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transition = 'opacity 0.25s ease';
+        setTimeout(() => el.remove(), 260);
+      }, 3000);
+    }
+
+    function renderAll() {
+      document.getElementById('student-name').value = state.studentName;
+      document.getElementById('career-select').value = state.career;
+      enforceDailyHoursDisplay();
+      renderSkillInputs();
+      renderAnalysisAndRoadmap();
+      renderQuiz();
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      renderAll();
+    });
+  </script>
+</body>
+</html>
